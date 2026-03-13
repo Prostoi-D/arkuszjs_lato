@@ -1,0 +1,108 @@
+
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Efekty obrazu</title>
+<link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+
+<header>
+<h2>Efekty na obrazach</h2>
+</header>
+
+<main>
+
+<section>
+<img id="obraz1" src="pszczola.jpg" alt="pszczoła na fioletowym kwiatku">
+
+<form>
+<input type="radio" name="filtr" id="blur"> Blur<br>
+<input type="radio" name="filtr" id="sepia"> Sepia<br>
+<input type="radio" name="filtr" id="negatyw"> Negatyw<br>
+</form>
+
+<button onclick="transformacja1()">Zastosuj</button>
+</section>
+
+<section>
+<img id="obraz2" src="pomarancza.jpg" alt="drzewo pomarańczy">
+
+<br>
+<button onclick="kolor()">Kolorowy</button>
+<button onclick="czarnoBialy()">Czarno-biały</button>
+</section>
+
+<section>
+<img id="obraz3" src="owoce.jpg" alt="Kosz pełen owoców">
+
+<br>
+<input type="range" id="suwak1" min="0" max="100" value="100">
+<br>
+<button onclick="przezroczystosc()">Zastosuj</button>
+</section>
+
+<section>
+<img id="obraz4" src="zolw.jpg" alt="Żółw w wodzie">
+
+<br>
+<input type="range" id="suwak2" min="0" max="250">
+<br>
+<button onclick="jasnosc()">Zastosuj</button>
+</section>
+
+</main>
+
+<footer>
+
+
+<p>:D</p>
+</footer>
+
+<script>
+
+function transformacja1(){
+
+let obraz = document.getElementById("obraz1")
+
+if(document.getElementById("blur").checked){
+obraz.style.filter="blur(6px)"
+}
+
+else if(document.getElementById("sepia").checked){
+obraz.style.filter="sepia(100%)"
+}
+
+else if(document.getElementById("negatyw").checked){
+obraz.style.filter="invert(100%)"
+}
+
+}
+
+function kolor(){
+document.getElementById("obraz2").style.filter="grayscale(0%)"
+}
+
+function czarnoBialy(){
+document.getElementById("obraz2").style.filter="grayscale(100%)"
+}
+
+function przezroczystosc(){
+
+let wartosc = document.getElementById("suwak1").value
+document.getElementById("obraz3").style.filter="opacity("+wartosc+"%)"
+
+}
+
+function jasnosc(){
+
+let wartosc = document.getElementById("suwak2").value
+document.getElementById("obraz4").style.filter="brightness("+wartosc+"%)"
+
+}
+
+</script>
+
+</body>
+</html>
